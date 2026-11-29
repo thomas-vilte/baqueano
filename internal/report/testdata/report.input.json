@@ -1,0 +1,43 @@
+{
+  "question": "What delays deployments?",
+  "summary": "Teams wait for a shared lock. Another report describes slow state reads.",
+  "problems": [
+    {
+      "title": "Slow state reads",
+      "description": "Reading a large state delays the next deployment.",
+      "evidence": [
+        {
+          "ref": "ext:forum:1",
+          "quote": "Reading a large state takes ten minutes."
+        }
+      ]
+    },
+    {
+      "title": "Shared lock",
+      "about": "Synthetic backend",
+      "description": "Two teams cannot deploy while the shared lock is held.",
+      "workarounds": "One team splits state by service [manual:1].",
+      "evidence": [
+        {
+          "ref": "hn:1",
+          "quote": "The shared lock blocks our deployments."
+        },
+        {
+          "ref": "manual:1",
+          "quote": "We wait for the same lock."
+        },
+        {
+          "ref": "alias:1",
+          "quote": "The shared lock blocks our deployments."
+        }
+      ]
+    }
+  ],
+  "existing": [
+    {
+      "text": "A backend offers per-team locks.",
+      "refs": ["hn:2"]
+    }
+  ],
+  "gaps": "This synthetic sample does not establish how common these problems are."
+}

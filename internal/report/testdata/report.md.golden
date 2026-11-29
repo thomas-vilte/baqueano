@@ -1,0 +1,53 @@
+# What delays deployments\?
+
+Cited references: 5
+
+## Summary
+
+Teams wait for a shared lock\. Another report describes slow state reads\.
+
+## Problems
+
+### 1. Shared lock
+
+**About:** Synthetic backend
+
+2 documents · 2 known authors · 2 threads · 1 from the thread's author
+
+Two teams cannot deploy while the shared lock is held\.
+
+**How they deal with it today:** One team splits state by service \[manual\:1\]\.
+
+**Evidence:**
+
+- [hn\:1](<https://example.test/comments/1>) — "The shared lock blocks our deployments\." — 2026-11-01 · hackernews · fetched · thread author
+- [manual\:1] — "We wait for the same lock\." — 2026-11-02 · manual · provided
+- [alias\:1](<https://example.test/comments/1>) — "The shared lock blocks our deployments\." — 2026-11-01 · hackernews · fetched · thread author
+
+### 2. Slow state reads
+
+1 document · 0 known authors · 1 thread
+
+Reading a large state delays the next deployment\.
+
+**How they deal with it today:** Not mentioned.
+
+**Evidence:**
+
+- [ext\:forum\:1](<https://example.test/forum/1>) — "Reading a large state takes ten minutes\." — Unknown date · forum · external
+
+## What already exists
+
+- A backend offers per\-team locks\. [hn\:2](<https://example.test/posts/2>)
+
+## What I didn't find
+
+This synthetic sample does not establish how common these problems are\.
+
+## Sources
+
+- [alias\:1](<https://example.test/comments/1>) — alex — Waiting for a lock — 2026-11-01 · hackernews · fetched · thread author
+- [ext\:forum\:1](<https://example.test/forum/1>) — Unknown author — Slow state reads — Unknown date · forum · external
+- [hn\:1](<https://example.test/comments/1>) — alex — Waiting for a lock — 2026-11-01 · hackernews · fetched · thread author
+- [hn\:2](<https://example.test/posts/2>) — casey — A backend with per\-team locks — 2026-11-03 · hackernews · fetched · launch post
+- [manual\:1] — blair — Deployment notes — 2026-11-02 · manual · provided

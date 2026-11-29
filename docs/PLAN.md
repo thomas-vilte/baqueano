@@ -84,7 +84,7 @@ This is the one task that has to land before the work splits in two. Everything 
 
 ### M2. The core, in parallel
 
-- [ ] **T05. Report: validation, counts, rendering**
+- [x] **T05. Report: validation, counts, rendering**
   - Depends on: T04.
   - Scope: `internal/report`. `Verify` checks that every ref in `Evidence`, `Existing` and any text field was seen in a tool result, and that every quote appears in that document's text after normalizing (Unicode NFC, whitespace, typographic quotes, HTML entities). `Count` computes `Mentions` and sorts problems by authors, then threads, then documents. `Markdown` and `JSON` render it. Spec: [REPORT-EXAMPLE.md](REPORT-EXAMPLE.md#what-my-code-adds) and [What validation rejects](REPORT-EXAMPLE.md#what-validation-rejects).
   - Done when: the hand-built example's `submit_report` input is a golden test that renders the same Markdown as REPORT-EXAMPLE.md (`-update` refreshes it); every rejection case in that doc has a test; `FuzzVerifyQuote` holds the property from [INFRA.md](INFRA.md#unit).
